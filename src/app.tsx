@@ -152,109 +152,117 @@ const App = () => {
     return <CredencialSocio socio={datosSocio} />;
   }
 
-  return (
-    <div className="min-h-[100dvh] bg-gray-50 flex flex-col justify-center items-center px-4 font-sans">
-      <div className="w-full max-w-sm bg-white rounded-3xl shadow-xl overflow-hidden">
-        
-        <div className="bg-[#DA251D] text-white text-center py-8 px-6">
-          <div className="w-20 h-20 bg-white rounded-full mx-auto flex items-center justify-center mb-4 shadow-md">
+return (
+    <div className="min-h-[100dvh] bg-gray-50 flex flex-col font-sans">
+      
+      {/* HEADER: Fijo arriba, más grande y centrado */}
+      <header className="bg-[#DA251D] text-white text-center py-10 px-6 shadow-lg">
+        <div className="max-w-md mx-auto flex flex-col items-center justify-center">
+          <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 shadow-md">
             <span className="text-[#DA251D] font-black text-2xl">RFC</span>
           </div>
           <h1 className="text-2xl font-bold tracking-wider">ROMANG FC</h1>
           <p className="text-sm text-red-100 mt-1">Control de Acceso</p>
         </div>
+      </header>
 
-        <div className="p-8 space-y-6">
-          
-          {/* Lector de Cámara */}
-          {isScanning ? (
-            <div className="relative rounded-2xl overflow-hidden bg-black aspect-[3/4] shadow-inner flex flex-col items-center justify-center">
-              <video ref={videoRef} className="w-full h-full object-cover" />
-              <button 
-                onClick={stopCamera}
-                className="absolute top-4 right-4 bg-white/20 p-2 rounded-full text-white hover:bg-white/40 backdrop-blur-sm transition-all"
-              >
-                <X size={24} />
-              </button>
-              <div className="absolute bottom-4 left-0 right-0 text-center">
-                <p className="text-white text-sm font-medium bg-black/50 py-1 px-3 rounded-full inline-block backdrop-blur-md">
-                  Enfocá el código PDF417 del DNI
-                </p>
-              </div>
-            </div>
-          ) : (
-            <button
-              onClick={startCamera}
-              className="w-full flex items-center justify-center gap-3 bg-gray-900 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-md hover:bg-gray-800 transition-all active:scale-95"
+      {/* MAIN: Contenido en el medio (ocupa el resto de la pantalla) */}
+      <main className="flex-1 w-full max-w-md mx-auto px-6 py-8 flex flex-col justify-center space-y-8">
+        
+        {/* Lector de Cámara */}
+        {isScanning ? (
+          <div className="relative rounded-2xl overflow-hidden bg-black aspect-[3/4] shadow-lg flex flex-col items-center justify-center">
+            <video ref={videoRef} className="w-full h-full object-cover" />
+            <button 
+              onClick={stopCamera}
+              className="absolute top-4 right-4 bg-white/20 p-2 rounded-full text-white hover:bg-white/40 backdrop-blur-sm transition-all"
             >
-              <Camera size={24} />
-              Escanear con Cámara
+              <X size={24} />
             </button>
-          )}
-
-          {!isScanning && (
-            <>
-              <div className="flex items-center gap-4">
-                <div className="h-px bg-gray-200 flex-1"></div>
-                <span className="text-gray-400 text-sm font-medium">O subir imagen</span>
-                <div className="h-px bg-gray-200 flex-1"></div>
-              </div>
-
-              {/* Zona de Drag & Drop */}
-              <div 
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-                className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all ${
-                  isDragging ? 'border-[#DA251D] bg-red-50' : 'border-gray-300 bg-gray-50 hover:bg-gray-100'
-                }`}
-              >
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  className="hidden" 
-                  id="file-upload" 
-                  onChange={handleFileInput}
-                />
-                <label htmlFor="file-upload" className="cursor-pointer flex flex-col items-center justify-center gap-2">
-                  <UploadCloud size={32} className={`${isDragging ? 'text-[#DA251D]' : 'text-gray-400'}`} />
-                  <p className="text-sm font-medium text-gray-600">
-                    Arrastrá el dorso del DNI acá o <span className="text-[#DA251D] underline">subí un archivo</span>
-                  </p>
-                </label>
-              </div>
-            </>
-          )}
-
-          {/* Imagen ilustrativa de guía */}
-          {!isScanning && (
-            <div className="mt-8 flex flex-col items-center animate-fade-in">
-              <img 
-              src="/img.png" 
-              alt="Guía para escanear DNI" 
-              className="w-68 opacity-95 border rounded-lg shadow-sm"
-              />
-            </div>
-          )}
-
-          {/* Mensajes de Error y Carga */}
-          {isLoading && (
-            <p className="text-center text-[#DA251D] font-semibold animate-pulse">
-              Verificando acceso...
-            </p>
-          )}
-
-          {error && (
-            <div className="flex items-start gap-2 bg-red-50 p-4 rounded-xl">
-              <AlertCircle size={20} className="text-red-500 shrink-0 mt-0.5" />
-              <p className="text-red-600 text-sm font-medium leading-relaxed">
-                {error}
+            <div className="absolute bottom-4 left-0 right-0 text-center">
+              <p className="text-white text-sm font-medium bg-black/50 py-1 px-3 rounded-full inline-block backdrop-blur-md">
+                Enfocá el código PDF417 del DNI
               </p>
             </div>
-          )}
+          </div>
+        ) : (
+          <button
+            onClick={startCamera}
+            className="w-full flex items-center justify-center gap-3 bg-gray-900 text-white px-6 py-4 rounded-xl font-bold text-lg shadow-md hover:bg-gray-800 transition-all active:scale-95"
+          >
+            <Camera size={24} />
+            Escanear con Cámara
+          </button>
+        )}
 
-        </div>
-      </div>
+        {!isScanning && (
+          <>
+            <div className="flex items-center gap-4">
+              <div className="h-px bg-gray-300 flex-1"></div>
+              <span className="text-gray-400 text-sm font-medium">O subir imagen</span>
+              <div className="h-px bg-gray-300 flex-1"></div>
+            </div>
+
+            {/* Zona de Drag & Drop */}
+            <div 
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all bg-white shadow-sm ${
+                isDragging ? 'border-[#DA251D] bg-red-50' : 'border-gray-300 hover:border-gray-400'
+              }`}
+            >
+              <input 
+                type="file" 
+                accept="image/*" 
+                className="hidden" 
+                id="file-upload" 
+                onChange={handleFileInput}
+              />
+              <label htmlFor="file-upload" className="cursor-pointer flex flex-col items-center justify-center gap-2">
+                <UploadCloud size={32} className={`${isDragging ? 'text-[#DA251D]' : 'text-gray-400'}`} />
+                <p className="text-sm font-medium text-gray-600">
+                  Arrastrá el dorso del DNI acá o <span className="text-[#DA251D] font-semibold underline">subí un archivo</span>
+                </p>
+              </label>
+            </div>
+          </>
+        )}
+
+        {/* Imagen ilustrativa de guía */}
+        {!isScanning && (
+          <div className="flex flex-col items-center animate-fade-in pt-4">
+            <img 
+              src="/img.png" 
+              alt="Guía para escanear DNI" 
+              className="w-68 opacity-95 rounded-lg shadow-md"
+            />
+          </div>
+        )}
+
+        {/* Mensajes de Error y Carga */}
+        {isLoading && (
+          <p className="text-center text-[#DA251D] font-semibold animate-pulse bg-red-50 py-3 rounded-xl">
+            Verificando acceso...
+          </p>
+        )}
+
+        {error && (
+          <div className="flex items-start gap-2 bg-red-50 p-4 rounded-xl shadow-sm border border-red-100">
+            <AlertCircle size={20} className="text-red-500 shrink-0 mt-0.5" />
+            <p className="text-red-600 text-sm font-medium leading-relaxed">
+              {error}
+            </p>
+          </div>
+        )}
+
+      </main>
+
+      {/* FOOTER: Fijo abajo */}
+      <footer className="w-full text-center py-6 text-gray-400 text-xs">
+        <p>Club Atlético Romang FC • Sistema de Acceso</p>
+      </footer>
+
     </div>
   );
 };
