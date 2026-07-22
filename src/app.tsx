@@ -158,8 +158,12 @@ return (
       {/* HEADER: Fijo arriba, más grande y centrado */}
       <header className="bg-[#DA251D] text-white text-center py-10 px-6 shadow-lg">
         <div className="max-w-md mx-auto flex flex-col items-center justify-center">
-          <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 shadow-md">
-            <span className="text-[#DA251D] font-black text-2xl">RFC</span>
+          <div className="w-20 h-20 flex items-center justify-center mb-4">
+                        <img 
+              src="/rfc-logo2.png" 
+              alt="Logo RFC" 
+              className="w-full h-full object-contain"
+            />
           </div>
           <h1 className="text-2xl font-bold tracking-wider">ROMANG FC</h1>
           <p className="text-sm text-red-100 mt-1">Control de Acceso</p>
@@ -223,7 +227,7 @@ return (
                 <UploadCloud size={32} className={`${isDragging ? 'text-[#DA251D]' : 'text-gray-400'}`} />
                 <p className="text-sm font-medium text-gray-600">
                   Arrastrá el dorso del DNI acá o <span className="text-[#DA251D] font-semibold underline">subí un archivo</span>
-                </p>
+                </p>SRC
               </label>
             </div>
           </>
@@ -260,7 +264,7 @@ return (
 
       {/* FOOTER: Fijo abajo */}
       <footer className="w-full text-center py-6 text-gray-400 text-xs">
-        <p>Club Atlético Romang FC • Sistema de Acceso</p>
+        <p>Romang FC . Sistema de acceso</p>
       </footer>
 
     </div>
